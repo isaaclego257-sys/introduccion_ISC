@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariscos La Ola Azul · Mazatlán</title>
+  <meta name="description" content="Mariscos frescos frente al mar en Mazatlán. Aguachiles, ceviches y pescado zarandeado.">
+  <style>
+    /* ===== Colores: cambia aquí para adaptar la página a otro cliente ===== */
+    :root {
+      --principal: #0b6e8a;
+      --acento: #ff7a45;
+      --fondo: #fffaf3;
+      --texto: #1f2a30;
+      --suave: #5b6b73;
+      --tarjeta: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; }
+    a { color: var(--principal); }
+    .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+    /* ===== Idiomas: el botón ES/EN agrega o quita la clase "en" al body ===== */
+    body:not(.en) [lang="en"] { display: none; }
+    body.en [lang="es"] { display: none; }
+
+    /* ===== Barra superior ===== */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--principal); color: white;
+    }
+    header .contenedor {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 12px; padding-bottom: 12px;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: .95rem; }
+    .btn-idioma {
+      background: white; color: var(--principal); border: 0;
+      border-radius: 20px; padding: 6px 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* ===== Portada ===== */
+    .portada {
+      color: white; text-align: center; padding: 90px 16px;
+      background:
+        linear-gradient(rgba(5, 40, 55, .35), rgba(5, 40, 55, .35)),
+        linear-gradient(180deg, #4fc3dc 0%, #1a8fae 50%, #0b6e8a 100%);
+    }
+    .portada h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 8px; }
+    .portada p { font-size: 1.15rem; margin: 0 0 24px; }
+    .boton {
+      display: inline-block; background: var(--acento); color: white;
+      padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 700;
+    }
+
+    section { padding: 56px 0; }
+    h2 { color: var(--principal); font-size: 1.8rem; margin-top: 0; }
+
+    /* ===== Menú ===== */
+    .menu {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .platillo {
+      background: var(--tarjeta); border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .platillo .emoji { font-size: 2.4rem; }
+    .platillo h3 { margin: 8px 0 4px; display: flex; justify-content: space-between; gap: 8px; }
+    .precio { color: var(--acento); white-space: nowrap; }
+    .platillo p { margin: 0; color: var(--suave); }
+
+    /* ===== Horario y ubicación ===== */
+    .info { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 8px 0; border-bottom: 1px solid #e6e0d6; }
+    td:last-child { text-align: right; }
+    iframe { width: 100%; height: 280px; border: 0; border-radius: 12px; }
+
+    footer { background: #0a3d4c; color: #cfe3ea; text-align: center; padding: 24px 16px; font-size: .9rem; }
+
+    /* ===== Botón flotante de WhatsApp ===== */
+    .whatsapp {
+      position: fixed; right: 16px; bottom: 16px;
+      background: #25d366; color: white; text-decoration: none;
+      padding: 14px 18px; border-radius: 30px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .portada { padding: 64px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor">
+      <div class="logo">🌊 La Ola Azul</div>
+      <nav>
+        <a href="#menu"><span lang="es">Menú</span><span lang="en">Menu</span></a>
+        <a href="#horario"><span lang="es">Horario</span><span lang="en">Hours</span></a>
+        <a href="#ubicacion"><span lang="es">Ubicación</span><span lang="en">Location</span></a>
+      </nav>
+      <button class="btn-idioma" onclick="cambiarIdioma()">EN / ES</button>
+    </div>
+  </header>
+
+  <div class="portada">
+    <h1>Mariscos La Ola Azul</h1>
+    <p lang="es">Mariscos frescos del día, frente al mar en Mazatlán</p>
+    <p lang="en">Fresh seafood caught daily, right by the ocean in Mazatlán</p>
+    <a class="boton" href="#menu"><span lang="es">Ver menú</span><span lang="en">See the menu</span></a>
+  </div>
+
+  <section id="menu">
+    <div class="contenedor">
+      <h2><span lang="es">Nuestro menú</span><span lang="en">Our menu</span></h2>
+      <div class="menu">
+        <div class="platillo">
+          <div class="emoji">🦐</div>
+          <h3><span><span lang="es">Aguachile verde</span><span lang="en">Green aguachile</span></span><span class="precio">$220</span></h3>
+          <p lang="es">Camarón crudo en chile serrano, limón, pepino y cebolla morada.</p>
+          <p lang="en">Raw shrimp in serrano chile, lime, cucumber and red onion.</p>
+        </div>
+        <div class="platillo">
+          <div class="emoji">🐟</div>
+          <h3><span><span lang="es">Pescado zarandeado</span><span lang="en">Zarandeado fish</span></span><span class="precio">$380/kg</span></h3>
+          <p lang="es">Pescado entero a las brasas con nuestro adobo de la casa.</p>
+          <p lang="en">Whole fish grilled over charcoal with our house marinade.</p>
+        </div>
+        <div class="platillo">
+          <div class="emoji">🥗</div>
+          <h3><span><span lang="es">Ceviche de sierra</span><span lang="en">Sierra fish ceviche</span></span><span class="precio">$160</span></h3>
+          <p lang="es">Sierra fresca con zanahoria rallada, tomate y cilantro.</p>
+          <p lang="en">Fresh sierra fish with grated carrot, tomato and cilantro.</p>
+        </div>
+        <div class="platillo">
+          <div class="emoji">🌮</div>
+          <h3><span><span lang="es">Tacos gobernador</span><span lang="en">Gobernador tacos</span></span><span class="precio">$150</span></h3>
+          <p lang="es">Orden de 3 tacos de camarón con queso y chile poblano.</p>
+          <p lang="en">Three shrimp tacos with melted cheese and poblano pepper.</p>
+        </div>
+        <div class="platillo">
+          <div class="emoji">🦪</div>
+          <h3><span><span lang="es">Ostiones en su concha</span><span lang="en">Fresh oysters</span></span><span class="precio">$190</span></h3>
+          <p lang="es">Docena de ostiones frescos con limón y salsa.</p>
+          <p lang="en">A dozen fresh oysters with lime and hot sauce.</p>
+        </div>
+        <div class="platillo">
+          <div class="emoji">🍹</div>
+          <h3><span><span lang="es">Limonada mineral</span><span lang="en">Sparkling lemonade</span></span><span class="precio">$45</span></h3>
+          <p lang="es">Preparada al momento con limón natural.</p>
+          <p lang="en">Freshly made with real limes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="horario" style="background:#f1ebe0;">
+    <div class="contenedor info">
+      <div>
+        <h2><span lang="es">Horario</span><span lang="en">Opening hours</span></h2>
+        <table>
+          <tr><td><span lang="es">Lunes a jueves</span><span lang="en">Monday to Thursday</span></td><td>11:00 – 19:00</td></tr>
+          <tr><td><span lang="es">Viernes a domingo</span><span lang="en">Friday to Sunday</span></td><td>10:00 – 21:00</td></tr>
+          <tr><td><span lang="es">Martes</span><span lang="en">Tuesday</span></td><td><span lang="es">Cerrado</span><span lang="en">Closed</span></td></tr>
+        </table>
+        <p lang="es">🚗 Estacionamiento para clientes · 💳 Aceptamos tarjeta</p>
+        <p lang="en">🚗 Customer parking · 💳 Cards accepted</p>
+      </div>
+      <div id="ubicacion">
+        <h2><span lang="es">Ubicación</span><span lang="en">Location</span></h2>
+        <iframe src="https://www.google.com/maps?q=Malecon+Mazatlan+Sinaloa&output=embed" loading="lazy" title="Mapa"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Mariscos La Ola Azul · Mazatlán, Sinaloa<br>
+    <small>Sitio de ejemplo · negocio ficticio</small>
+  </footer>
+
+  <!-- Cambia el número por el del cliente: 52 + 1 + número a 10 dígitos -->
+  <a class="whatsapp" href="https://wa.me/5216690000000?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+    💬 WhatsApp
+  </a>
+
+  <script>
+    function cambiarIdioma() {
+      document.body.classList.toggle("en");
+      document.documentElement.lang = document.body.classList.contains("en") ? "en" : "es";
+    }
+  </script>
+</body>
+</html>

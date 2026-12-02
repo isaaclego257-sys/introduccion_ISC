@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Brisa · Renta vacacional en Mazatlán</title>
+  <meta name="description" content="Departamento con vista al mar en Mazatlán para 6 personas. Alberca, WiFi y a pasos de la playa.">
+  <style>
+    /* ===== Colores: cambia aquí para adaptar la página a otro cliente ===== */
+    :root {
+      --principal: #1d3557;
+      --acento: #e9a23b;
+      --fondo: #f7f9fb;
+      --texto: #1b2533;
+      --suave: #5c6878;
+      --tarjeta: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo, nav, .boton, .btn-idioma, table, .whatsapp, footer {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--principal); }
+    .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+    /* ===== Idiomas ===== */
+    body:not(.en) [lang="en"] { display: none; }
+    body.en [lang="es"] { display: none; }
+
+    header { background: white; border-bottom: 1px solid #e3e8ee; position: sticky; top: 0; z-index: 10; }
+    header .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--principal); }
+    nav { display: flex; gap: 16px; }
+    nav a { text-decoration: none; color: var(--suave); font-size: .95rem; }
+    .btn-idioma { background: var(--principal); color: white; border: 0; border-radius: 20px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+
+    /* ===== Portada: atardecer hecho con degradados ===== */
+    .portada {
+      position: relative; overflow: hidden; color: white;
+      padding: 100px 16px 120px; text-align: center;
+      background: linear-gradient(180deg, #f6b26b 0%, #e76f51 40%, #6d3b6e 75%, #1d3557 100%);
+    }
+    .portada::after { /* el sol */
+      content: ""; position: absolute; left: 50%; bottom: -60px; transform: translateX(-50%);
+      width: 220px; height: 220px; border-radius: 50%; background: #ffd27d; opacity: .55;
+    }
+    .portada > * { position: relative; z-index: 1; }
+    .portada h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 8px; }
+    .portada p { font-size: 1.15rem; margin: 0 0 24px; }
+    .boton { display: inline-block; background: var(--acento); color: #1b2533; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: 700; }
+
+    section { padding: 56px 0; }
+    h2 { color: var(--principal); font-size: 1.8rem; margin-top: 0; }
+
+    /* ===== Datos rápidos ===== */
+    .datos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); text-align: center; }
+    .dato { background: var(--tarjeta); border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .dato b { display: block; font-size: 1.8rem; }
+
+    /* ===== Galería (cuadros de color en lugar de fotos; reemplázalos con <img>) ===== */
+    .galeria { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .foto {
+      aspect-ratio: 4 / 3; border-radius: 12px; display: flex; align-items: flex-end;
+      padding: 12px; color: white; font-weight: 700; font-family: system-ui, sans-serif;
+      text-shadow: 0 1px 3px rgba(0,0,0,.5);
+    }
+    .f1 { background: linear-gradient(135deg, #48cae4, #0077b6); }
+    .f2 { background: linear-gradient(135deg, #f4a261, #e76f51); }
+    .f3 { background: linear-gradient(135deg, #90be6d, #43aa8b); }
+    .f4 { background: linear-gradient(135deg, #b8a1d9, #6d3b6e); }
+
+    .servicios { columns: 2 220px; padding-left: 20px; }
+
+    /* ===== Precios ===== */
+    table { width: 100%; border-collapse: collapse; background: var(--tarjeta); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e3e8ee; }
+    th { background: var(--principal); color: white; }
+    td:last-child, th:last-child { text-align: right; }
+
+    footer { background: var(--principal); color: #cdd6e3; text-align: center; padding: 24px 16px; font-size: .9rem; }
+    .whatsapp { position: fixed; right: 16px; bottom: 16px; background: #25d366; color: white; text-decoration: none; padding: 14px 18px; border-radius: 30px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .portada::after { width: 160px; height: 160px; bottom: -100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor">
+      <div class="logo">🌅 Casa Brisa</div>
+      <nav>
+        <a href="#depa"><span lang="es">El depa</span><span lang="en">The condo</span></a>
+        <a href="#precios"><span lang="es">Precios</span><span lang="en">Rates</span></a>
+        <a href="#ubicacion"><span lang="es">Ubicación</span><span lang="en">Location</span></a>
+      </nav>
+      <button class="btn-idioma" onclick="cambiarIdioma()">EN / ES</button>
+    </div>
+  </header>
+
+  <div class="portada">
+    <h1>Casa Brisa</h1>
+    <p lang="es">Departamento con vista al mar, a 2 minutos caminando de la playa</p>
+    <p lang="en">Ocean-view condo, a 2-minute walk from the beach</p>
+    <a class="boton" href="#precios"><span lang="es">Ver disponibilidad</span><span lang="en">Check availability</span></a>
+  </div>
+
+  <section id="depa">
+    <div class="contenedor">
+      <div class="datos">
+        <div class="dato"><b>6</b><span lang="es">huéspedes</span><span lang="en">guests</span></div>
+        <div class="dato"><b>2</b><span lang="es">recámaras</span><span lang="en">bedrooms</span></div>
+        <div class="dato"><b>2</b><span lang="es">baños</span><span lang="en">bathrooms</span></div>
+        <div class="dato"><b>🏊</b><span lang="es">alberca</span><span lang="en">pool</span></div>
+      </div>
+
+      <h2 style="margin-top:48px;"><span lang="es">Conoce el departamento</span><span lang="en">Take a look inside</span></h2>
+      <div class="galeria">
+        <div class="foto f1"><span lang="es">Vista al mar</span><span lang="en">Ocean view</span></div>
+        <div class="foto f2"><span lang="es">Sala y comedor</span><span lang="en">Living room</span></div>
+        <div class="foto f3"><span lang="es">Alberca</span><span lang="en">Pool</span></div>
+        <div class="foto f4"><span lang="es">Recámara principal</span><span lang="en">Main bedroom</span></div>
+      </div>
+
+      <h2 style="margin-top:48px;"><span lang="es">Incluye</span><span lang="en">Amenities</span></h2>
+      <ul class="servicios">
+        <li><span lang="es">WiFi de alta velocidad</span><span lang="en">High-speed WiFi</span></li>
+        <li><span lang="es">Aire acondicionado en todas las recámaras</span><span lang="en">A/C in every bedroom</span></li>
+        <li><span lang="es">Cocina equipada</span><span lang="en">Fully equipped kitchen</span></li>
+        <li><span lang="es">Estacionamiento techado</span><span lang="en">Covered parking</span></li>
+        <li><span lang="es">Smart TV con streaming</span><span lang="en">Smart TV with streaming</span></li>
+        <li><span lang="es">Toallas de playa y sombrilla</span><span lang="en">Beach towels and umbrella</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="precios" style="background:#eef2f6;">
+    <div class="contenedor">
+      <h2><span lang="es">Precios por noche</span><span lang="en">Nightly rates</span></h2>
+      <table>
+        <tr><th><span lang="es">Temporada</span><span lang="en">Season</span></th><th>MXN</th></tr>
+        <tr><td><span lang="es">Baja (mayo – octubre)</span><span lang="en">Low (May – October)</span></td><td>$1,800</td></tr>
+        <tr><td><span lang="es">Media (noviembre, enero – abril)</span><span lang="en">Mid (November, January – April)</span></td><td>$2,400</td></tr>
+        <tr><td><span lang="es">Alta (diciembre, Semana Santa, Carnaval)</span><span lang="en">High (December, Easter, Carnival)</span></td><td>$3,200</td></tr>
+      </table>
+      <p lang="es">Estancia mínima de 2 noches. Entrada 15:00 · Salida 11:00.</p>
+      <p lang="en">2-night minimum stay. Check-in 3:00 pm · Check-out 11:00 am.</p>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="contenedor">
+      <h2><span lang="es">Ubicación</span><span lang="en">Location</span></h2>
+      <p lang="es">Zona Dorada: a pasos de restaurantes, tiendas y la playa.</p>
+      <p lang="en">Golden Zone: steps away from restaurants, shops and the beach.</p>
+      <iframe src="https://www.google.com/maps?q=Zona+Dorada+Mazatlan+Sinaloa&output=embed" loading="lazy" title="Mapa" style="width:100%;height:300px;border:0;border-radius:12px;"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Casa Brisa · Mazatlán, Sinaloa<br>
+    <small>Sitio de ejemplo · negocio ficticio</small>
+  </footer>
+
+  <!-- Cambia el número por el del cliente: 52 + 1 + número a 10 dígitos -->
+  <a class="whatsapp" href="https://wa.me/5216690000000?text=Hola%2C%20quiero%20reservar%20Casa%20Brisa" target="_blank" rel="noopener">
+    💬 <span lang="es">Reservar</span><span lang="en">Book now</span>
+  </a>
+
+  <script>
+    function cambiarIdioma() {
+      document.body.classList.toggle("en");
+      document.documentElement.lang = document.body.classList.contains("en") ? "en" : "es";
+    }
+  </script>
+</body>
+</html>
