@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller Hermanos Ríos · Mazatlán</title>
+  <meta name="description" content="Taller mecánico en Mazatlán: afinación, frenos, suspensión y diagnóstico por computadora.">
+  <style>
+    /* ===== Colores: cambia aquí para adaptar la página a otro cliente ===== */
+    :root {
+      --principal: #c62828;
+      --oscuro: #1c1c1e;
+      --fondo: #f4f4f5;
+      --texto: #1c1c1e;
+      --suave: #5f6368;
+      --tarjeta: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.6;
+    }
+    .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+    header { background: var(--oscuro); color: white; position: sticky; top: 0; z-index: 10; }
+    header .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+    .logo { font-weight: 800; font-size: 1.2rem; }
+    .logo span { color: var(--principal); }
+    .tel { color: white; text-decoration: none; font-weight: 700; white-space: nowrap; }
+
+    /* ===== Portada con franjas diagonales ===== */
+    .portada {
+      color: white; padding: 80px 16px;
+      background:
+        linear-gradient(90deg, rgba(28,28,30,.95) 40%, rgba(28,28,30,.6)),
+        repeating-linear-gradient(-45deg, #2c2c2e 0 24px, #3a3a3c 24px 48px);
+    }
+    .portada h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 8px; line-height: 1.15; }
+    .portada p { font-size: 1.15rem; margin: 0 0 24px; color: #d1d1d6; max-width: 520px; }
+    .botones { display: flex; gap: 12px; flex-wrap: wrap; }
+    .boton { display: inline-block; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+    .boton.rojo { background: var(--principal); color: white; }
+    .boton.claro { background: white; color: var(--oscuro); }
+
+    section { padding: 56px 0; }
+    h2 { font-size: 1.8rem; margin-top: 0; }
+    h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--principal); margin-top: 8px; }
+
+    /* ===== Servicios ===== */
+    .servicios { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .servicio { background: var(--tarjeta); border-radius: 10px; padding: 20px; border-top: 4px solid var(--principal); }
+    .servicio .icono { font-size: 2rem; }
+    .servicio h3 { margin: 8px 0 4px; }
+    .servicio p { margin: 0; color: var(--suave); }
+    .desde { display: block; margin-top: 10px; font-weight: 700; color: var(--principal); }
+
+    /* ===== Por qué elegirnos ===== */
+    .razones { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); text-align: center; }
+    .razon b { display: block; font-size: 2.2rem; color: var(--principal); }
+
+    /* ===== Formulario de cita (abre WhatsApp con el mensaje ya escrito) ===== */
+    form { background: var(--tarjeta); border-radius: 10px; padding: 24px; display: grid; gap: 12px; max-width: 520px; }
+    label { font-weight: 600; font-size: .95rem; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #c7c7cc; border-radius: 6px; font: inherit; }
+    button { background: var(--principal); color: white; border: 0; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+    .contacto { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+
+    footer { background: var(--oscuro); color: #aeaeb2; text-align: center; padding: 24px 16px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor">
+      <div class="logo">🔧 Taller <span>Hermanos Ríos</span></div>
+      <a class="tel" href="tel:+526690000000">📞 669 000 0000</a>
+    </div>
+  </header>
+
+  <div class="portada">
+    <div class="contenedor">
+      <h1>Tu auto en manos<br>de expertos</h1>
+      <p>Más de 20 años dando servicio en Mazatlán. Diagnóstico honesto, presupuesto antes de empezar y garantía por escrito.</p>
+      <div class="botones">
+        <a class="boton rojo" href="#cita">Agendar cita</a>
+        <a class="boton claro" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="contenedor">
+      <h2>Servicios</h2>
+      <div class="servicios">
+        <div class="servicio"><div class="icono">⚙️</div><h3>Afinación</h3><p>Bujías, filtros, aceite y revisión general.</p><span class="desde">Desde $1,200</span></div>
+        <div class="servicio"><div class="icono">🛑</div><h3>Frenos</h3><p>Balatas, discos, tambores y líquido de frenos.</p><span class="desde">Desde $900</span></div>
+        <div class="servicio"><div class="icono">💻</div><h3>Diagnóstico por computadora</h3><p>Leemos los códigos de falla de tu auto con escáner.</p><span class="desde">Desde $400</span></div>
+        <div class="servicio"><div class="icono">🚙</div><h3>Suspensión</h3><p>Amortiguadores, rótulas, terminales y alineación.</p><span class="desde">Desde $1,500</span></div>
+        <div class="servicio"><div class="icono">❄️</div><h3>Aire acondicionado</h3><p>Carga de gas, revisión de fugas y compresor.</p><span class="desde">Desde $700</span></div>
+        <div class="servicio"><div class="icono">🔋</div><h3>Sistema eléctrico</h3><p>Batería, alternador, marcha y luces.</p><span class="desde">Desde $350</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:white;">
+    <div class="contenedor">
+      <h2>¿Por qué elegirnos?</h2>
+      <div class="razones">
+        <div class="razon"><b>20+</b>años de experiencia</div>
+        <div class="razon"><b>3 meses</b>de garantía en mano de obra</div>
+        <div class="razon"><b>$0</b>por el presupuesto</div>
+        <div class="razon"><b>⭐ 4.8</b>calificación de clientes</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cita">
+    <div class="contenedor contacto">
+      <div>
+        <h2>Agenda tu cita</h2>
+        <p>Llena el formulario y te contestamos por WhatsApp para confirmar el día y la hora.</p>
+        <p><b>Horario:</b><br>Lunes a viernes 8:00 – 18:00<br>Sábado 8:00 – 14:00</p>
+        <iframe src="https://www.google.com/maps?q=Avenida+Gabriel+Leyva+Mazatlan&output=embed" loading="lazy" title="Mapa" style="width:100%;height:240px;border:0;border-radius:10px;"></iframe>
+      </div>
+      <form onsubmit="enviarCita(event)">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" required placeholder="Tu nombre">
+        <label for="auto">Auto (marca, modelo y año)</label>
+        <input id="auto" required placeholder="Ej. Nissan Versa 2018">
+        <label for="servicio">Servicio</label>
+        <select id="servicio">
+          <option>Afinación</option>
+          <option>Frenos</option>
+          <option>Diagnóstico por computadora</option>
+          <option>Suspensión</option>
+          <option>Aire acondicionado</option>
+          <option>Sistema eléctrico</option>
+          <option>Otro</option>
+        </select>
+        <label for="detalle">¿Qué le pasa a tu auto?</label>
+        <textarea id="detalle" rows="3" placeholder="Opcional"></textarea>
+        <button type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Taller Hermanos Ríos · Mazatlán, Sinaloa<br>
+    <small>Sitio de ejemplo · negocio ficticio</small>
+  </footer>
+
+  <script>
+    // Cambia el número por el del cliente: 52 + 1 + número a 10 dígitos
+    const WHATSAPP = "5216690000000";
+
+    function enviarCita(evento) {
+      evento.preventDefault();
+      const nombre = document.getElementById("nombre").value;
+      const auto = document.getElementById("auto").value;
+      const servicio = document.getElementById("servicio").value;
+      const detalle = document.getElementById("detalle").value;
+
+      let mensaje = "Hola, soy " + nombre + ". Quiero agendar una cita.\n" +
+                    "Auto: " + auto + "\n" +
+                    "Servicio: " + servicio;
+      if (detalle) {
+        mensaje += "\nDetalle: " + detalle;
+      }
+
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje), "_blank");
+    }
+  </script>
+</body>
+</html>

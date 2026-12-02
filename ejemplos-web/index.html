@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Páginas web para negocios en Mazatlán</title>
+  <meta name="description" content="Páginas web sencillas, rápidas y en dos idiomas para negocios de Mazatlán.">
+  <style>
+    :root { --principal: #0b6e8a; --fondo: #f7f9fb; --texto: #1b2533; --suave: #5c6878; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
+    .contenedor { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    .portada { background: var(--principal); color: white; padding: 72px 16px; text-align: center; }
+    .portada h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 0 0 8px; }
+    .portada p { margin: 0; font-size: 1.1rem; opacity: .9; }
+
+    section { padding: 48px 0; }
+    h2 { margin-top: 0; }
+
+    .ejemplos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .ejemplo { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); text-decoration: none; color: inherit; transition: transform .15s; }
+    .ejemplo:hover { transform: translateY(-4px); }
+    .vista { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+    .ejemplo div.texto { padding: 16px 20px 20px; }
+    .ejemplo h3 { margin: 0 0 4px; }
+    .ejemplo p { margin: 0; color: var(--suave); font-size: .95rem; }
+
+    .incluye { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 0; list-style: none; }
+    .incluye li { background: white; border-radius: 10px; padding: 14px 16px; }
+
+    footer { text-align: center; color: var(--suave); padding: 32px 16px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+  <div class="portada">
+    <h1>Páginas web para negocios en Mazatlán</h1>
+    <p>Sencillas, rápidas, se ven bien en el celular y están en español e inglés para el turismo.</p>
+  </div>
+
+  <section>
+    <div class="contenedor">
+      <h2>Ejemplos</h2>
+      <div class="ejemplos">
+        <a class="ejemplo" href="restaurante.html">
+          <div class="vista" style="background:linear-gradient(180deg,#4fc3dc,#0b6e8a);">🌊</div>
+          <div class="texto">
+            <h3>Restaurante de mariscos</h3>
+            <p>Menú con precios, horario, mapa, botón de WhatsApp y versión en inglés.</p>
+          </div>
+        </a>
+        <a class="ejemplo" href="renta-vacacional.html">
+          <div class="vista" style="background:linear-gradient(180deg,#f6b26b,#6d3b6e);">🌅</div>
+          <div class="texto">
+            <h3>Renta vacacional</h3>
+            <p>Galería, servicios, precios por temporada y reservación por WhatsApp. Bilingüe.</p>
+          </div>
+        </a>
+        <a class="ejemplo" href="taller.html">
+          <div class="vista" style="background:repeating-linear-gradient(-45deg,#2c2c2e 0 18px,#3a3a3c 18px 36px);">🔧</div>
+          <div class="texto">
+            <h3>Taller mecánico</h3>
+            <p>Servicios con precios, botón para llamar y formulario de cita que llega por WhatsApp.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <h2>Qué incluye cada página</h2>
+      <ul class="incluye">
+        <li>📱 Diseño que se adapta al celular</li>
+        <li>💬 Botón directo a tu WhatsApp</li>
+        <li>📍 Mapa con tu ubicación</li>
+        <li>🌎 Versión en inglés para turistas</li>
+        <li>⚡ Carga rápida, sin plantillas pesadas</li>
+        <li>✏️ Cambios de precios y horarios cuando los necesites</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Los negocios de los ejemplos son ficticios.<br>
+    Hecho por un estudiante de Ingeniería en Sistemas Computacionales.
+  </footer>
+
+</body>
+</html>
